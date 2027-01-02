@@ -1,0 +1,25 @@
+[package]
+name = "attos-sdk"
+version = "0.4.1"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0"
+description = "Rust client SDK for Attos with OpenAPI-generated types and WebSocket stream cache"
+homepage = "https://attos.sh"
+repository = "https://github.com/attos-sh/attos-rust"
+documentation = "https://docs.rs/attos-sdk"
+readme = "README.md"
+keywords = ["attos", "billing", "metering", "entitlements", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[features]
+default = []
+wss = ["tokio-tungstenite/rustls-tls-webpki-roots"]
+
+[dependencies]
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "net", "signal"] }
+tokio-tungstenite = "0.24"
